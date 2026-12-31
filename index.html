@@ -94,13 +94,31 @@
             background: linear-gradient(145deg, rgba(247, 178, 173, 0.16), rgba(255, 215, 0, 0.12));
             border: 1px solid rgba(255, 215, 0, 0.45);
         }
-        .letter-content { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.9s ease, opacity 0.8s ease; }
-        .letter-content.open { max-height: 1200px; opacity: 1; }
-        .letter-card {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(247, 178, 173, 0.07));
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 0 24px rgba(255, 215, 0, 0.06);
-        }
+        .letter-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease, opacity 0.8s ease;
+}
+
+.letter-content.open {
+    max-height: 10000px;
+    opacity: 1;
+    overflow: visible;
+}
+
+.letter-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(247, 178, 173, 0.07));
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 0 24px rgba(255, 215, 0, 0.06);
+    height: auto;
+    overflow: visible;
+}
+
+මගේ නිර්දේශය ❤️
+ඔයාගේ Letter එක ගොඩක් දිග නිසා තවත් හොඳ ක්‍රමයක් තමයි JavaScript වලින් content එකේ actual height එක calculate කරලා animation එක ලබාදීම.
+
+එතකොට Mobile, Desktop දෙකේම සම්පූර්ණ Letter එක පෙන්වන්න පුළුවන්. දැනට මේ CSS එකෙන් උත්සාහ කරලා බලන්න.
         .wish-jar-glass {
             position: relative;
             border-radius: 2.25rem 2.25rem 1.5rem 1.5rem;
