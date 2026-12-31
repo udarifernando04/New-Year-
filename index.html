@@ -94,17 +94,27 @@
             background: linear-gradient(145deg, rgba(247, 178, 173, 0.16), rgba(255, 215, 0, 0.12));
             border: 1px solid rgba(255, 215, 0, 0.45);
         }
-        .letter-content {
-    max-height: 0;
+        
+.letter-content {
+    display: none;
     opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.9s ease, opacity 0.8s ease;
 }
 
 .letter-content.open {
-    max-height: 10000px;
+    display: block;
     opacity: 1;
-    overflow: visible;
+    animation: letterFadeIn 1s ease forwards;
+}
+
+@keyframes letterFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .letter-card {
@@ -114,6 +124,7 @@
     height: auto;
     overflow: visible;
 }
+
 
 මගේ නිර්දේශය ❤️
 ඔයාගේ Letter එක ගොඩක් දිග නිසා තවත් හොඳ ක්‍රමයක් තමයි JavaScript වලින් content එකේ actual height එක calculate කරලා animation එක ලබාදීම.
