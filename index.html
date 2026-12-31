@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, My Love ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy-dark: #090d1a;
+            --purple-deep: #1a1033;
+            --rose-gold: #f7b2ad;
+            --champagne-gold: #ffd700;
+            --soft-white: #f8f5f2;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #090d1a 0%, #120e29 50%, #1a1033 100%);
+            background-attachment: fixed;
+            color: var(--soft-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .shimmer-text {
+            background: linear-gradient(90deg, #ffd700 0%, #f7b2ad 25%, #ffffff 50%, #f7b2ad 75%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4.5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(247, 178, 173, 0.35));
+        }
+        @keyframes shimmer { to { background-position: 200% center; } }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 0 16px rgba(247, 178, 173, 0.06);
+        }
+        .stars-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .star {
+            position: absolute; background: #ffffff; border-radius: 50%;
+            animation: twinkle var(--duration, 3s) ease-in-out infinite alternate; opacity: var(--opacity, 0.7);
+        }
+        .bokeh {
+            position: absolute; border-radius: 50%; filter: blur(28px); opacity: 0.16;
+            animation: floatBokeh var(--duration, 18s) ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 8px #ffd700; }
+        }
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(var(--tx, 30px), var(--ty, -40px)) scale(1.15); }
+        }
+        #fireworksCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .content-wrapper { position: relative; z-index: 2; }
+        .btn-glow {
+            background: linear-gradient(135deg, #f7b2ad 0%, #ffd700 100%);
+            color: #120e29; font-weight: 600;
+            box-shadow: 0 0 20px rgba(247, 178, 173, 0.4), 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 30px rgba(255, 215, 0, 0.65); }
+        .btn-outline-gold {
+            background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.45);
+            color: #ffd700; transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover { background: rgba(255, 215, 0, 0.18); }
+        .envelope-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .flip-card { perspective: 1000px; height: 190px; cursor: pointer; }
+        .flip-card-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(247, 178, 173, 0.16), rgba(255, 215, 0, 0.12));
+            border: 1px solid rgba(255, 215, 0, 0.45);
+        }
+        .letter-content { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.9s ease, opacity 0.8s ease; }
+        .letter-content.open { max-height: 1200px; opacity: 1; }
+        .letter-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(247, 178, 173, 0.07));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 0 24px rgba(255, 215, 0, 0.06);
+        }
+        .wish-jar-glass {
+            position: relative;
+            border-radius: 2.25rem 2.25rem 1.5rem 1.5rem;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(247, 178, 173, 0.05) 55%, rgba(255, 215, 0, 0.09) 100%);
+            border: 2px solid rgba(255, 215, 0, 0.42);
+            box-shadow: inset 0 0 26px rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        .wish-jar-lid {
+            width: 112px;
+            height: 18px;
+            margin: 0 auto -6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #b8860b, #ffd700, #f7b2ad, #ffd700, #b8860b);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.35);
+        }
+        .floating-heart { position: fixed; pointer-events: none; z-index: 50; font-size: 1.5rem; animation: floatUpHeart var(--dur, 2.2s) ease-out forwards; }
+        @keyframes floatUpHeart {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+            100% { transform: translate(var(--dx, 0px), var(--dy, -180px)) scale(1.4); opacity: 0; }
+        }
+        .floating-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 55;
+            font-size: var(--fsize, 1.85rem);
+            animation: floatUpFlower var(--dur, 2.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.45));
+        }
+        @keyframes floatUpFlower {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.55); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translate(var(--dx, 0px), var(--dy, -340px)) rotate(var(--rot, 240deg)) scale(1.35); opacity: 0; }
+        }
+        .quiz-option { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 215, 0, 0.22); transition: all 0.25s ease; }
+        .quiz-option:hover:not(:disabled) { background: rgba(247, 178, 173, 0.14); border-color: rgba(255, 215, 0, 0.55); }
+        .quiz-option.selected { background: linear-gradient(135deg, rgba(247, 178, 173, 0.28), rgba(255, 215, 0, 0.22)); border-color: #ffd700; }
+        .quiz-progress-fill { background: linear-gradient(90deg, #f7b2ad, #ffd700); transition: width 0.35s ease; }
+        #coupleRunCanvas {
+            display: block; width: 100%; height: 280px; border-radius: 1.25rem;
+            border: 1px solid rgba(255, 215, 0, 0.35); touch-action: none; cursor: pointer;
+        }
+        .match-tile {
+            aspect-ratio: 1 / 1; border-radius: 1rem; background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.32); display: flex; align-items: center; justify-content: center;
+            font-size: 1.65rem; cursor: pointer; user-select: none;
+        }
+        .match-tile.revealed, .match-tile.matched { background: linear-gradient(145deg, rgba(247, 178, 173, 0.24), rgba(255, 215, 0, 0.2)); border-color: #ffd700; }
+        .maze-cell { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; border-radius: 0.25rem; }
+        .maze-wall { background: rgba(255, 215, 0, 0.22); }
+        .maze-path { background: rgba(255, 255, 255, 0.04); }
+        #fireworkPopCanvas {
+            display: block; width: 100%; height: 240px; border-radius: 1.25rem;
+            background: linear-gradient(180deg, rgba(11, 13, 34, 0.95), rgba(32, 16, 56, 0.92));
+            border: 1px solid rgba(255, 215, 0, 0.35); cursor: crosshair; touch-action: none;
+        }
+        .tot-card {
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 215, 0, 0.32);
+            border-radius: 1.25rem; padding: 1.25rem; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .tot-card:hover { transform: translateY(-3px); border-color: #ffd700; }
+        .scratch-card-box { position: relative; height: 165px; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(255, 215, 0, 0.4); }
+        .scratch-secret { position: absolute; inset: 0; background: linear-gradient(145deg, rgba(26, 16, 51, 0.95), rgba(45, 22, 68, 0.95)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+        .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: crosshair; touch-action: none; transition: opacity 0.5s ease; }
+        .scratch-canvas.revealed { opacity: 0; pointer-events: none; }
+        .scanner-pad {
+            width: 116px; height: 116px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(247, 178, 173, 0.22) 0%, rgba(26, 16, 51, 0.85) 75%);
+            border: 2px solid rgba(255, 215, 0, 0.5); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; user-select: none; touch-action: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#f7b2ad]/30 selection:text-white">
+    <div id="starsLayer" class="stars-layer" aria-hidden="true"></div>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <main class="content-wrapper max-w-4xl mx-auto px-4 sm:px-6 pb-20 space-y-14">
+        <!-- Hero -->
+        <section class="min-h-[75vh] flex flex-col items-center justify-center text-center pt-10">
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-[#f7b2ad] mb-3">To My Favorite Person in the World</p>
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl leading-tight shimmer-text mb-4">Happy New Year 2027, My Love</h1>
+            <p class="max-w-xl text-sm sm:text-base text-[#f8f5f2]/85 font-light mb-8">"Every second with you is my favorite memory. Here's to another amazing year together."</p>
+
+            <div id="countdownContainer" class="w-full max-w-2xl mb-8 grid grid-cols-4 gap-2 sm:gap-4">
+                <div class="glass-card rounded-2xl p-3 sm:p-5"><span id="days" class="font-serif-elegant text-2xl sm:text-4xl font-bold text-[#ffd700] block">00</span><span class="text-[10px] uppercase tracking-widest text-[#f7b2ad]">Days</span></div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5"><span id="hours" class="font-serif-elegant text-2xl sm:text-4xl font-bold text-[#ffd700] block">00</span><span class="text-[10px] uppercase tracking-widest text-[#f7b2ad]">Hours</span></div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5"><span id="minutes" class="font-serif-elegant text-2xl sm:text-4xl font-bold text-[#ffd700] block">00</span><span class="text-[10px] uppercase tracking-widest text-[#f7b2ad]">Minutes</span></div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5"><span id="seconds" class="font-serif-elegant text-2xl sm:text-4xl font-bold text-[#ffd700] block">00</span><span class="text-[10px] uppercase tracking-widest text-[#f7b2ad]">Seconds</span></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="celebrateNowBtn" type="button" class="btn-glow px-7 py-3.5 rounded-full text-sm sm:text-base cursor-pointer">🎆 Celebrate Now!</button>
+                <a href="#coupleMiniGamesSection" class="btn-outline-gold px-7 py-3.5 rounded-full text-sm sm:text-base">🎮 Play 2027 Games</a>
+            </div>
+        </section>
+
+        <!-- Love Letter -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div id="envelopeTrigger" class="cursor-pointer inline-flex flex-col items-center">
+                <div class="envelope-float text-6xl mb-3">💌</div>
+                <p class="font-serif-elegant text-lg text-[#ffd700] mb-2">A Midnight Letter for 2027</p>
+                <p class="text-xs sm:text-sm text-[#f8f5f2]/80 mt-1">Patii Me Lettter eka iwara wenakan aniwaryen kiywanna harida </p><br>
+                <button id="openLetterBtn" type="button" class="btn-glow px-7 py-3 rounded-full text-sm">Open My Wish & Message✨<br>
+                    My heart has something special to tell you. ❤️🥺</button>
+                
+            </div>
+            <div id="letterContent" class="letter-content text-left mt-6">
+                <div class="letter-card rounded-3xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-[#f8f5f2]/95 leading-relaxed">
+                    <div class="flex items-center justify-between border-b border-[#ffd700]/25 pb-3">
+                        <p class="font-script text-3xl sm:text-4xl text-[#ffd700]">My Love 🖤 ,</p>
+                        <span class="text-xl">🕯️✨</span>
+                    </div>
+                    <p>✨ Happy New Year 2027, My Forever Love! 🖤 <br><br>
+                        ඔයාගේ Targets ඔක්කොම ඔයා හිතන විදිහටම සාර්ථක වෙන්න ඕනේ මැණික. ❤️
+ඔයා ඉස්සරහට හරිම ලස්සනට මේ ජීවිත ගමන යන්න ඕනේ කියන එක තමයි මම හැමදාමත් ප්‍රාර්ථනා කරන්නේ. ඔයා දියුණු වෙලා, ඔයාගේ හීන හැබෑ කරගෙන, ජීවිතේ ලස්සනට ගත කරන්න ඕනේ. 
+මගේ මැණිකට ඒ හැමදේම කරන්න පුළුවන් කියන එක මට ගොඩක් විශ්වාසයි.
+ඔයාගේ ඕනම දේකදී මම ඔයාට ශක්තියක් වෙලා,  ඔයා එක්කම ඉන්නවා හැමදාමත්. ඔයා දිනනකොට මම තරම් සතුටු වෙන කෙනෙක් තවත් නැතුව ඇති. 
+ඔයා කොහොමහරි ඔයාගේ හීන හැබෑ කරගන්නවා කියලා මම දන්නවා. ❤️<br><br>
+
+2027 කියන්නේ අපි දෙන්නා එකට යන 4 වෙනි අවුරුද්ද. ඇත්තටම මට කියාගන්න බැරි තරම් ලොකු සතුටක් තියෙන්නේ patii. 💙🖤 
+මේ අවුරුදු 4 පුරාවට අපි එකතු කරගත්ත හැම මතකයක්ම මට ගොඩක් වටිනවා. සතුටු වුණු, හිනා වුණු, සමහර වෙලාවට දුකින් හිටපු හැම මොහොතක්ම අපේ ආදර කතාවේ වටිනා කොටස්.
+ ඉස්සරහටත් අපේ හීන හැබෑ කරගෙන, තව ලස්සන මතක ගොඩක් එකතු කරගෙන, එකිනෙකාට ශක්තියක් වෙලා ජීවිතේ ඉස්සරහටම යමු මගේ මැණික.
+  අපේ ආදරේ හැමදාමත් මේ වගේම ලස්සනට තියෙන්න ඕනේ. ❤️🥺<br><br>
+
+මම ඔයාට කිව්වනේ patii, 2027 ඉඳන් මම ඔයාගෙන් ටිකක් ඈත් වෙලා ඔයාට ඔයාගේ වැඩ ටික හොඳට කරගන්න ඉඩ දෙනවා කියලා. මම ඒක කරනවා මැණික. ❤️
+මම දන්නවා ඒක මට ලේසි දෙයක් නෙවෙයි. ඇත්තටම ඒ්ක මට ගොඩක් අමාරු දෙයක්. ඒත් මට කොහොමහරි ඒක කරන්න වෙනවා. 
+මොකද මට ඕනේ ඔයා ඔයාගේ ජීවිතේ ලස්සනට ගොඩනඟාගෙන, ඔයාගේ හීන හැබෑ කරගෙන සතුටින් ඉන්නවා දකින්න.
+ඔයා සතුටින් ඉන්නවා කියන්නේ මගේ සතුටත් ඒකම තමයි මැණික. ඔයාගේ සතුට මට ගොඩක් වටිනවා. 
+ඔයා දන්නවනේ මම ඔයාට කොච්චර ආදරෙයිද කියලා. ඒ ආදරේ නිසාම තමා මං මේ තීරණේ ගත්තේ.  ❤️🥺<br><br>
+
+ඔයා බය වෙන්න එපා මැණික. මම හැමදේම අමතක කරලා 2027 ඉඳන් අලුත් විදිහට ජීවිතේ පටන් ගන්නවා. 
+මම කැමති නෑ අපේ සමහර නරක අතීත මතක අලුත් අනාගතයකට අරගෙන යන්න.
+මට ඕනේ පරණ දේවල්වලින් පාඩම් ඉගෙනගෙන, ඒ හැමදේම අතහැරලා, ඉස්සරහට ලස්සන ජීවිතයක් ගත කරන්න. අලුත් බලාපොරොත්තු එක්ක, අලුත් විදිහට හිතලා, සතුටින් ඉන්න.
+ඒ නිසා ඔයා ඒ ගැන බය වෙන්න එපා. මම හිත හදාගන්නම් මැණික. ❤️<br><br>
+
+ඔයා වෙනුවෙන් මට ඕනෑ තරම් කාලයක් බලාගෙන ඉන්න පුළුවන් Patii. මගේ මුළු අනාගතයම මම ඔයාත් එක්ක විතරයි ගත කරන්නේ. ඒක මගේ පොරොන්දුවක්. ❤️
+ඔයා ඔයාගේ වැඩ ටික හොඳට කරගෙන, ඔයාගේ හීන හැබෑ කරගෙන, ආයෙත් මගේ ළඟට එනකම් මම කොච්චර කාලයක් ගියත් බලාගෙන ඉන්නවා.
+මට හදිස්සියක් නෑ. මට ඕනේ ඔයා ඔයාගේ ජීවිතේ සාර්ථක කරගෙන, සතුටින් මගේ ළඟට එනවා දකින්න විතරයි.<br>
+
+ඔයා මට දුන්න පොරොන්දුව මතකයි නේද? ඒ පොරොන්දුව ඔයා රකිනවා නේද? මම ඒ ගැන ලොකු බලාපොරොත්තුවක් තියාගෙන ඉන්නවා මැණික. මාත් එක්ක හැමදාම ඉන්නවා නේද මැණික. 🥺 මාව කවදාවත් අමතක කරන්න එපා Patii.
+ මම ඔයාට ගොඩක් ආදරෙයි. ❤️🥺<br><br>
+
+Thank you so much මගේ මැණික. ❤️🥺 මගේ ජීවිතේට ඇවිත්, මගේ සතුටට හේතුවක් වෙලා, මගේ හැමදේකදීම මාත් එක්ක හිටියට ගොඩක් ස්තූතියි පැටියෝ. 
+මට ආදරේ කරපු හැම මොහොතකටම, මාව තේරුම් ගත්තට, මගේ පුංචි පුංචි දේවල් පවා ඉවසගෙන මාත් එක්ක හිටියට Thank you මැණික.
+ඉස්සරහටත් අපි දෙන්නාගේ හීන හැබෑ කරගෙන, අපි දෙන්නා හිතපු ඒ ලස්සන අනාගතය කවදාහරි ඇත්තක් කරගමු පැටියෝ.<br><br>
+
+LOVE YOU SOO MUCH මගේ මැණික! ❤️
+  </p>
+                    
+                    <p class="font-script text-3xl sm:text-4xl text-[#ffd700] text-right pt-2">Forever Your Love</p>
+                    <p class="font-script text-3xl sm:text-4xl text-[#ffd700] text-right pt-2">Udi 💙</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2026 Memories Photo Gallery -->
+        <section id="memoriesGallerySection" class="glass-card rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+            <div class="text-center mb-6">
+                <p class="uppercase tracking-[0.22em] text-[11px] text-[#f7b2ad] mb-1">Forever Frozen in Time</p>
+                <h2 class="font-serif-elegant text-2xl sm:text-3xl text-[#ffd700]">Our 2026 Memories 📸💖</h2>
+                <p class="text-xs sm:text-sm text-[#f8f5f2]/80 mt-1">Tap any memory to view it up close ✨</p>
+            </div>
+            <div id="memoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- Featured Canvas Game -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto text-center">
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl text-[#ffd700] mb-2">2027 Sky Lantern Relay ✨💑</h2>
+            <div class="flex justify-between text-xs sm:text-sm text-[#f7b2ad] mb-3">
+                <span>Progress: <strong id="runProgressText" class="text-[#ffd700]">0%</strong></span>
+                <span>Shields: <strong id="runHeartsText" class="text-[#f7b2ad]">💖 3</strong></span>
+                <span>Best: <strong id="runBestText" class="text-[#ffd700]">0%</strong></span>
+            </div>
+            <div class="relative">
+                <canvas id="coupleRunCanvas"></canvas>
+                <div id="runOverlay" class="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[#090d1a]/80 p-4">
+                    <div id="runOverlayIcon" class="text-4xl mb-2">🏮💑</div>
+                    <h3 id="runOverlayTitle" class="font-serif-elegant text-xl text-[#ffd700] mb-1">2027 Sky Lantern Relay</h3>
+                    <p id="runOverlayText" class="text-xs text-[#f8f5f2]/85 mb-4">Hold/drag or use ↑/↓ (or W/S) to glide between drifting lanterns & dodge storm clouds.</p>
+                    <button id="startRunBtn" type="button" class="btn-glow px-6 py-2 rounded-full text-sm cursor-pointer">▶️ Start Relay</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bonus Mini-Games Suite -->
+        <section id="coupleMiniGamesSection" class="space-y-8">
+            <h2 class="font-serif-elegant text-3xl text-center text-[#ffd700]">Couple Mini-Games Arcade 🎮💖</h2>
+
+            <!-- 1. Spin Wheel -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">1. 2027 Lucky Date Spin Wheel</h3>
+                    <span id="spinOutcomeBadge" class="text-xs text-[#f7b2ad]">Ready to spin!</span>
+                </div>
+                <div class="text-xl">▼</div>
+                <div id="coupleWheel" class="w-36 h-36 mx-auto rounded-full border-4 border-[#ffd700] flex items-center justify-center my-2 transition-transform duration-[2000ms] ease-out"
+                     style="background: conic-gradient(#f7b2ad 0deg 90deg, #6d3b7d 90deg 180deg, #ffd700 180deg 270deg, #3b1d4a 270deg 360deg);">
+                    <div class="w-24 h-24 rounded-full bg-[#120e29] flex flex-col items-center justify-center">
+                        <span id="wheelIcon" class="text-2xl">🎡</span>
+                        <span id="wheelLabel" class="text-[10px] text-[#ffd700]">2027 Perk</span>
+                    </div>
+                </div>
+                <button id="spinWheelBtn" type="button" class="btn-glow px-6 py-2 rounded-full text-sm cursor-pointer mt-2">✨ Spin for 2027</button>
+            </div>
+
+            <!-- 2. Memory Match -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">2. Memory Match (Couple Pairs)</h3>
+                    <span class="text-xs text-[#f7b2ad]">Moves: <strong id="matchMoves" class="text-[#ffd700]">0</strong> | Pairs: <strong id="matchPairs" class="text-[#ffd700]">0/6</strong></span>
+                </div>
+                <div id="memoryMatchGrid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto mb-3"></div>
+                <button id="resetMatchBtn" type="button" class="btn-outline-gold px-5 py-1.5 rounded-full text-xs cursor-pointer">🔄 Shuffle Pairs</button>
+            </div>
+
+            <!-- Mid Check-In: Are You Happy? -->
+            <div class="glass-card rounded-3xl p-7 max-w-xl mx-auto text-center">
+                <h3 class="font-script text-5xl shimmer-text mb-2">Are you happy?</h3>
+                <p class="text-xs sm:text-sm text-[#f8f5f2]/85 mb-5">Before we step into 2027 together, I just want to know my favorite person is smiling.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="happyYesBtn" type="button" class="btn-glow px-6 py-2.5 rounded-full text-sm cursor-pointer">Yes, with you 💖</button>
+                    <button id="happyMoreBtn" type="button" class="btn-outline-gold px-6 py-2.5 rounded-full text-sm cursor-pointer">So much, come closer 🥰</button>
+                </div>
+                <div id="happyReplyBox" class="hidden mt-4 p-4 rounded-2xl bg-white/5 border border-[#ffd700]/40">
+                    <p class="font-serif-elegant text-lg text-[#ffd700]">Then let's step into  next chapter ... ✨🥂</p>
+                </div>
+            </div>
+
+            <!-- 3. Love Maze -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">3. 2027 Love Maze</h3>
+                    <span id="mazeStatus" class="text-xs text-[#f7b2ad]">Guide 🖤 to 💙!</span>
+                </div>
+                <div id="loveMazeGrid" class="grid grid-cols-7 gap-1 max-w-[240px] mx-auto mb-3 p-2 rounded-xl bg-black/30"></div>
+                <div class="flex flex-col items-center gap-1.5 mb-2">
+                    <button type="button" data-maze-dir="up" class="maze-btn btn-outline-gold w-11 h-9 rounded-lg cursor-pointer">↑</button>
+                    <div class="flex gap-1.5">
+                        <button type="button" data-maze-dir="left" class="maze-btn btn-outline-gold w-11 h-9 rounded-lg cursor-pointer">←</button>
+                        <button type="button" data-maze-dir="down" class="maze-btn btn-outline-gold w-11 h-9 rounded-lg cursor-pointer">↓</button>
+                        <button type="button" data-maze-dir="right" class="maze-btn btn-outline-gold w-11 h-9 rounded-lg cursor-pointer">→</button>
+                    </div>
+                </div>
+                <button id="resetMazeBtn" type="button" class="btn-outline-gold px-4 py-1.5 rounded-full text-xs cursor-pointer">🔄 Reset Maze</button>
+            </div>
+
+            <!-- 4. Firework Aim & Pop -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">4. Firework Aim & Pop</h3>
+                    <span class="text-xs text-[#f7b2ad]">Popped: <strong id="popScore" class="text-[#ffd700]">0</strong> | Time: <strong id="popTime" class="text-[#ffd700]">20s</strong></span>
+                </div>
+                <canvas id="fireworkPopCanvas" class="mb-3"></canvas>
+                <button id="startPopBtn" type="button" class="btn-glow px-6 py-2 rounded-full text-sm cursor-pointer">🎆 Start 20s Pop Round</button>
+            </div>
+
+            <!-- 5. This or That -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">5. This or That: 2027 Edition</h3>
+                    <span id="totCounter" class="text-xs text-[#f7b2ad]">Round 1 of 5</span>
+                </div>
+                <div id="totPlayArea" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+                    <button id="totOptionA" type="button" class="tot-card"><div id="totIconA" class="text-3xl mb-1">🏖️</div><div id="totLabelA" class="font-serif-elegant text-[#ffd700]">Beach Sunset</div></button>
+                    <button id="totOptionB" type="button" class="tot-card"><div id="totIconB" class="text-3xl mb-1">⛰️</div><div id="totLabelB" class="font-serif-elegant text-[#ffd700]">Mountain Cabin</div></button>
+                </div>
+                <div id="totSummaryArea" class="hidden p-4 rounded-2xl bg-white/5 border border-[#ffd700]/35">
+                    <div id="totSummaryList" class="text-xs sm:text-sm space-y-1 mb-3"></div>
+                    <button id="totRestartBtn" type="button" class="btn-glow px-5 py-2 rounded-full text-xs cursor-pointer">🔄 Play Again</button>
+                </div>
+            </div>
+
+            <!-- 6. Word Scramble -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">6. Love Letter Word Scramble</h3>
+                    <span id="scrambleProgress" class="text-xs text-[#f7b2ad]">Word 1 of 4</span>
+                </div>
+                <div id="scrambledWordBox" class="text-3xl font-bold tracking-[0.28em] text-[#ffd700] mb-3">VEROFER</div>
+                <div class="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto">
+                    <input id="scrambleInput" type="text" maxlength="16" placeholder="Type your answer..."
+                           class="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-[#ffd700]/35 text-sm text-white focus:outline-none focus:border-[#ffd700]"/>
+                    <button id="scrambleCheckBtn" type="button" class="btn-glow px-6 py-2.5 rounded-full text-sm cursor-pointer">Check 💖</button>
+                </div>
+                <p id="scrambleFeedback" class="text-xs text-[#ffd700] mt-2 min-h-[20px]"></p>
+            </div>
+
+            <!-- 7. Hug Meter Rush -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">7. 2027 Hug Meter Rush</h3>
+                    <span class="text-xs text-[#f7b2ad]">Hugs: <strong id="hugCount" class="text-[#ffd700]">0</strong> | Time: <strong id="hugTimer" class="text-[#ffd700]">10s</strong></span>
+                </div>
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden mb-4">
+                    <div id="hugBarFill" class="quiz-progress-fill h-full" style="width: 0%"></div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="startHugRushBtn" type="button" class="btn-outline-gold px-5 py-2 rounded-full text-sm cursor-pointer">⏱️ Start  10s </button>
+                    <button id="tapHugBtn" type="button" class="btn-glow px-6 py-2 rounded-full text-sm cursor-pointer">🤗 💗 Come Here, Patii!</button>
+                </div>
+                <p id="hugStatus" class="text-xs text-[#f7b2ad] mt-2">Tap Start, then spam hugs!</p>
+            </div>
+
+            <!-- 8. Constellation Connect -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">8. 2027 Lucky Constellation Connect</h3>
+                    <span id="constellationStatus" class="text-xs text-[#f7b2ad]">Tap stars 1 → 6!</span>
+                </div>
+                <canvas id="constellationCanvas" width="420" height="220" class="w-full max-w-md mx-auto h-[220px] rounded-2xl bg-[#0b0d24] border border-[#ffd700]/35 block mb-3 cursor-pointer"></canvas>
+                <button id="resetConstellationBtn" type="button" class="btn-outline-gold px-5 py-1.5 rounded-full text-xs cursor-pointer">🔄 Reset Constellation</button>
+            </div>
+
+            <!-- 9. Guess the Emoji Memory -->
+            <div class="glass-card rounded-3xl p-6 max-w-2xl mx-auto text-center">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-serif-elegant text-xl text-[#ffd700]">9. Guess the Emoji Memory</h3>
+                    <span id="emojiMemProgress" class="text-xs text-[#f7b2ad]">Round 1 of 4</span>
+                </div>
+                <div id="emojiMemClue" class="text-5xl mb-3">☕🌧️💑</div>
+                <div id="emojiMemChoices" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-xl mx-auto"></div>
+                <p id="emojiMemFeedback" class="text-xs text-[#ffd700] mt-2 min-h-[20px]"></p>
+            </div>
+        </section>
+
+        <!-- Scratch Cards -->
+        <section class="max-w-4xl mx-auto">
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl text-center text-[#ffd700] mb-5">2027 Love Coupons</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                <div class="scratch-card-box"><div class="scratch-secret"><span class="text-2xl mb-1">🌅</span><p class="text-sm text-[#ffd700]">Just you, me, ice cream, and a beautiful sunset by the beach. </p></div><canvas class="scratch-canvas"></canvas></div>
+                <div class="scratch-card-box"><div class="scratch-secret"><span class="text-2xl mb-1">🍿</span><p class="text-sm text-[#ffd700]">Let's Pick a Movie & Some Yummy Snacks! </p></div><canvas class="scratch-canvas"></canvas></div>
+                <div class="scratch-card-box"><div class="scratch-secret"><span class="text-2xl mb-1">🧸</span><p class="text-sm text-[#ffd700]">Let's Make Cute Clay Creations </p></div><canvas class="scratch-canvas"></canvas></div>
+            </div>
+            <div class="flex justify-center gap-3">
+                <button id="revealAllScratchBtn" type="button" class="btn-outline-gold px-5 py-1.5 rounded-full text-xs cursor-pointer">✨ Reveal All</button>
+                <button id="resetScratchBtn" type="button" class="btn-outline-gold px-5 py-1.5 rounded-full text-xs cursor-pointer">🔄 Reset Cards</button>
+            </div>
+        </section>
+
+        <!-- Wish Jar & Scanner -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 text-center">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-serif-elegant text-xl text-[#ffd700]">🫙 Our 2027 Wish Jar</h2>
+                    <span class="text-xs text-[#f7b2ad]">Wishes: <strong id="jarCountBadge" class="text-[#ffd700]">0</strong></span>
+                </div>
+                <p class="text-xs text-[#f8f5f2]/80 mb-3">Drop a wish for 2027 or draw a wish they gave for you.</p>
+                <div class="flex gap-2 mb-2.5">
+                    <input id="wishInput" type="text" maxlength="120" placeholder="Write a 2027 wish..."
+                           class="flex-1 px-4 py-2 rounded-full bg-white/10 border border-[#ffd700]/35 text-sm text-white focus:outline-none focus:border-[#ffd700]"/>
+                    <button id="dropWishBtn" type="button" class="btn-glow px-5 py-2 rounded-full text-sm cursor-pointer">Drop ✨</button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <a id="sendWhatsappWishBtn" href="https://wa.me/94713533734" target="_blank" rel="noopener noreferrer"
+                       class="btn-outline-gold px-4 py-1.5 rounded-full text-xs inline-flex items-center">💬 Send on WhatsApp</a>
+                    <button id="copyWishMsgBtn" type="button" class="btn-outline-gold px-3.5 py-1.5 rounded-full text-xs cursor-pointer">📋 Copy Msg</button>
+                    <button id="clearWishesBtn" type="button" class="btn-outline-gold px-3.5 py-1.5 rounded-full text-xs cursor-pointer">🗑️ Clear</button>
+                </div>
+                <div id="receivedWishBanner" class="hidden mb-3 p-2.5 rounded-2xl bg-[#ffd700]/10 border border-[#ffd700]/40 text-xs text-[#ffd700]"></div>
+                <div class="wish-jar-lid" aria-hidden="true"></div>
+                <div class="wish-jar-glass p-4">
+                    <div id="savedWishesList" class="space-y-2 max-h-44 overflow-y-auto text-left text-xs sm:text-sm"></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                <h2 class="font-serif-elegant text-xl text-[#ffd700] mb-2">💞 2027 Compatibility Scanner</h2>
+                <p id="scannerStatus" class="text-xs text-[#f7b2ad] mb-4">Press & hold the heart pad to scan!</p>
+                <button id="scannerPad" type="button" class="scanner-pad text-4xl mb-4" aria-label="Hold to scan compatibility">💖</button>
+                <div class="w-full max-w-xs h-2.5 bg-white/10 rounded-full overflow-hidden mb-3">
+                    <div id="scannerProgress" class="quiz-progress-fill h-full" style="width: 0%"></div>
+                </div>
+                <div id="scannerResult" class="hidden p-3 rounded-2xl bg-white/5 border border-[#ffd700]/40 w-full">
+                    <p class="font-script text-3xl shimmer-text">1000% Soulmates!</p>
+                    <p class="text-xs text-[#f8f5f2]/85">Officially unstoppable in 2027 ✨</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Memory Photo Lightbox -->
+    <div id="memoryLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 btn-outline-gold w-10 h-10 rounded-full text-lg cursor-pointer" aria-label="Close">✕</button>
+        <div class="max-w-2xl w-full text-center space-y-3">
+            <img id="lightboxImg" src="" alt="Memory" class="max-h-[78vh] w-auto mx-auto rounded-2xl border border-[#ffd700]/45 shadow-2xl object-contain"/>
+            <p id="lightboxCaption" class="font-serif-elegant text-base sm:text-lg text-[#ffd700]"></p>
+        </div>
+    </div>
+
+    <script>
+        // Stars & Bokeh Backdrop
+        (function initBackdrop() {
+            const layer = document.getElementById('starsLayer');
+            if (!layer) return;
+            for (let i = 0; i < 65; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = 1 + Math.random() * 2.5;
+                s.style.width = `${size}px`;
+                s.style.height = `${size}px`;
+                s.style.left = `${Math.random() * 100}%`;
+                s.style.top = `${Math.random() * 100}%`;
+                s.style.setProperty('--duration', `${2 + Math.random() * 4}s`);
+                s.style.setProperty('--opacity', `${0.35 + Math.random() * 0.65}`);
+                layer.appendChild(s);
+            }
+            const colors = ['#f7b2ad', '#ffd700', '#9d6bff'];
+            for (let i = 0; i < 5; i++) {
+                const b = document.createElement('div');
+                b.className = 'bokeh';
+                const size = 140 + Math.random() * 180;
+                b.style.width = `${size}px`;
+                b.style.height = `${size}px`;
+                b.style.background = colors[i % colors.length];
+                b.style.left = `${Math.random() * 90}%`;
+                b.style.top = `${Math.random() * 90}%`;
+                b.style.setProperty('--duration', `${14 + Math.random() * 10}s`);
+                b.style.setProperty('--tx', `${-40 + Math.random() * 80}px`);
+                b.style.setProperty('--ty', `${-40 + Math.random() * 80}px`);
+                layer.appendChild(b);
+            }
+        })();
+
+        // Fireworks & Floating Hearts Celebration
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let particles = [];
+        function resizeFireworks() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        resizeFireworks();
+        window.addEventListener('resize', resizeFireworks);
+
+        function spawnBurst(x, y) {
+            const palette = ['#ffd700', '#f7b2ad', '#ffffff', '#ff7eb6', '#b892ff'];
+            for (let i = 0; i < 36; i++) {
+                const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.2;
+                const speed = 1.8 + Math.random() * 4.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.015 + Math.random() * 0.02,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    size: 2 + Math.random() * 2.5
+                });
+            }
+        }
+
+        function spawnFloatingHearts(count = 12) {
+            const icons = ['💖', '✨', '🥂', '💕', '🎆'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${15 + Math.random() * 70}vw`;
+                el.style.bottom = '10vh';
+                el.style.setProperty('--dx', `${-90 + Math.random() * 180}px`);
+                el.style.setProperty('--dy', `${-160 - Math.random() * 180}px`);
+                el.style.setProperty('--dur', `${1.8 + Math.random() * 1.4}s`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        function spawnFlowerShower(count = 26) {
+            const flowers = ['🌸', '🌹', '🌺', '🌷', '💐', '🌻', '🪷', '✨'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-flower';
+                el.textContent = flowers[i % flowers.length];
+                el.style.left = `${4 + Math.random() * 92}vw`;
+                el.style.bottom = `${-2 + Math.random() * 10}vh`;
+                el.style.setProperty('--fsize', `${1.5 + Math.random() * 1.4}rem`);
+                el.style.setProperty('--dx', `${-130 + Math.random() * 260}px`);
+                el.style.setProperty('--dy', `${-260 - Math.random() * 340}px`);
+                el.style.setProperty('--rot', `${-260 + Math.random() * 520}deg`);
+                el.style.setProperty('--dur', `${2.2 + Math.random() * 1.7}s`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4100);
+            }
+        }
+
+        function launchGrandCelebration() {
+            const w = fwCanvas.width, h = fwCanvas.height;
+            spawnBurst(w * 0.25, h * 0.35);
+            setTimeout(() => spawnBurst(w * 0.75, h * 0.30), 220);
+            setTimeout(() => spawnBurst(w * 0.5, h * 0.25), 440);
+            spawnFloatingHearts(14);
+            spawnFlowerShower(28);
+        }
+
+        // Ambient auto-fireworks
+        setInterval(() => {
+            if (document.hidden || particles.length > 260) return;
+            const w = fwCanvas.width, h = fwCanvas.height;
+            const x = w * (0.12 + Math.random() * 0.76);
+            const y = h * (0.14 + Math.random() * 0.42);
+            spawnBurst(x, y);
+        }, 1900);
+
+        (function loopFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                fwCtx.globalAlpha = Math.max(0, p.alpha);
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+            requestAnimationFrame(loopFireworks);
+        })();
+
+        document.getElementById('celebrateNowBtn').addEventListener('click', launchGrandCelebration);
+
+        // Spawn fireworks on page click (excluding interactive controls)
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, canvas, .flip-card, .tot-card, .match-tile, .scanner-pad')) return;
+            spawnBurst(e.clientX, e.clientY);
+            if (Math.random() < 0.35) spawnFloatingHearts(2);
+        });
+
+        // 2027 Countdown
+        const target2027 = new Date('2027-01-01T00:00:00').getTime();
+        function updateCountdown() {
+            const diff = Math.max(0, target2027 - Date.now());
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff / 3600000) % 24);
+            const m = Math.floor((diff / 60000) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            days.textContent = String(d).padStart(2, '0');
+            hours.textContent = String(h).padStart(2, '0');
+            minutes.textContent = String(m).padStart(2, '0');
+            seconds.textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Love Letter Toggle
+        function toggleLetter() {
+            const box = document.getElementById('letterContent');
+            box.classList.toggle('open');
+            if (box.classList.contains('open')) spawnFloatingHearts(8);
+        }
+        document.getElementById('envelopeTrigger').addEventListener('click', toggleLetter);
+
+        // 2026 Memories Photo Gallery
+        (function initMemoriesGallery() {
+            const grid = document.getElementById('memoriesGrid');
+            const lightbox = document.getElementById('memoryLightbox');
+            const lbImg = document.getElementById('lightboxImg');
+            const lbCap = document.getElementById('lightboxCaption');
+            const closeBtn = document.getElementById('closeLightboxBtn');
+            if (!grid || !lightbox) return;
+
+            const memories = [
+                { src: 'images/1.jpeg', caption: '2026 January 1st- Welakkanni Church🫶💒' },
+                { src: 'images/2.jpeg', caption: 'Thai Pongal Day 🫶' },
+                { src: 'images/13.jpeg', caption: 'Our 3rd Anniversary - Forever🎉💙🖤' },
+                { src: 'images/12.jpeg', caption: 'Insurance Exam Day 🍹🗒️' },
+                { src: 'images/18.jpeg', caption: 'Training Meeting Day 🚌🗒️' },
+                { src: 'images/17.jpeg', caption: 'My Graduation Day - Thank You Patii for Your Support👩‍🎓🖤📌' },
+                { src: 'images/3.jpeg', caption: 'Colombo - Diyatha Uyana 🚌💙🖤 ' },
+                { src: 'images/14.jpeg', caption: 'Colombo - Diyatha Uyana Ice Cream 🍦🌴 ' },
+                { src: 'images/4.jpeg', caption: 'Birthday celebration - Negombo Beach 🌊🖤' },
+                { src: 'images/16.jpeg', caption: 'Kurulu Kale Church 💒🌿' },
+                { src: 'images/9.jpeg', caption: 'Graduation Magic 🎓💙🖤' },
+                { src: 'images/8.jpeg', caption: 'Our Graduation Day 👩‍🎓👨‍🎓' },
+                { src: 'images/7.jpeg', caption: 'Marawila Cake Day 🍰🏍️' },
+                { src: 'images/5.jpeg', caption: 'Cafe Robot 🤖👩🏻‍❤️‍💋‍👨🏻✨' },
+                { src: 'images/15.jpeg', caption: 'Mora Wala Beach 🌊' },
+                { src: 'images/11.jpeg', caption: 'Christmas Night Out - Sooo Lovely & Funny Day 🎄🍕' }
+            ];
+
+            memories.forEach((m) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'group relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#ffd700]/30 bg-white/5 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ffd700]';
+                card.innerHTML = `
+                    <img src="${m.src}" alt="${m.caption}" loading="lazy"
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/400x500/1a1033/ffd700?text=2026+Memory'"/>
+                    <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
+                        <p class="text-[11px] sm:text-xs text-[#f8f5f2] font-medium leading-tight">${m.caption}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    lbImg.src = m.src;
+                    lbImg.alt = m.caption;
+                    lbCap.textContent = m.caption;
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                });
+                grid.appendChild(card);
+            });
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            }
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+        })();
+
+        // Featured Game: 2027 Sky Lantern Relay (Couple glide & weave)
+        const runCanvas = document.getElementById('coupleRunCanvas'), rCtx = runCanvas.getContext('2d');
+        let runActive=false, runHearts=3, runBest=0, runProgress=0, runTick=0;
+        let coupleY=140, targetY=140, dashTimer=0;
+        let clouds=[], lanterns=[];
+        const keysHeld = new Set();
+        const GOAL_TICKS = 950;
+
+        function resizeRun(){
+            runCanvas.width = runCanvas.parentElement.clientWidth || 600;
+            runCanvas.height = 280;
+            coupleY = Math.min(Math.max(40, coupleY), runCanvas.height - 40);
+            targetY = coupleY;
+        }
+        resizeRun(); addEventListener('resize', resizeRun);
+
+        function setTargetFromPointer(e){
+            const r = runCanvas.getBoundingClientRect();
+            const y = (e.clientY - r.top) * (runCanvas.height / r.height);
+            targetY = Math.min(Math.max(36, y), runCanvas.height - 36);
+        }
+        runCanvas.onpointerdown = (e)=>{ if(!runActive) return; setTargetFromPointer(e); };
+        runCanvas.onpointermove = (e)=>{ if(!runActive || e.buttons === 0) return; setTargetFromPointer(e); };
+        runCanvas.ondblclick = ()=>{ if(runActive && dashTimer <= 0) dashTimer = 28; };
+
+        addEventListener('keydown', e=>{
+            if(['ArrowUp','ArrowDown','KeyW','KeyS','Space'].includes(e.code) && runActive) e.preventDefault();
+            keysHeld.add(e.code);
+            if(e.code === 'Space' && runActive && dashTimer <= 0) dashTimer = 28;
+        });
+        addEventListener('keyup', e=>keysHeld.delete(e.code));
+
+        startRunBtn.onclick = ()=>{
+            resizeRun();
+            runActive = true; runHearts = 3; runProgress = 0; runTick = 0; dashTimer = 0;
+            coupleY = runCanvas.height / 2; targetY = coupleY;
+            clouds = []; lanterns = [];
+            runProgressText.textContent = '0%';
+            runHeartsText.textContent = '💖 3';
+            runOverlay.classList.add('hidden');
+        };
+
+        (function loopRun(){
+            const w = runCanvas.width, h = runCanvas.height;
+            rCtx.clearRect(0, 0, w, h);
+
+            const bg = rCtx.createLinearGradient(0, 0, w, h);
+            bg.addColorStop(0, 'rgba(26, 16, 51, 0.55)');
+            bg.addColorStop(0.5, 'rgba(247, 178, 173, 0.08)');
+            bg.addColorStop(1, 'rgba(255, 215, 0, 0.12)');
+            rCtx.fillStyle = bg;
+            rCtx.fillRect(0, 0, w, h);
+
+            if(runProgress > 75){
+                const gateX = w - 34;
+                rCtx.strokeStyle = 'rgba(255, 215, 0, 0.75)';
+                rCtx.lineWidth = 3;
+                rCtx.beginPath();
+                rCtx.arc(gateX, h / 2, 54, Math.PI * 0.5, Math.PI * 1.5);
+                rCtx.stroke();
+                rCtx.fillStyle = '#ffd700';
+                rCtx.font = 'bold 12px Poppins, sans-serif';
+                rCtx.fillText('2027', gateX - 18, h / 2 + 4);
+            }
+
+            if(runActive){
+                if(keysHeld.has('ArrowUp') || keysHeld.has('KeyW')) targetY -= 5.2;
+                if(keysHeld.has('ArrowDown') || keysHeld.has('KeyS')) targetY += 5.2;
+                targetY = Math.min(Math.max(36, targetY), h - 36);
+                coupleY += (targetY - coupleY) * 0.16;
+
+                if(dashTimer > 0) dashTimer--;
+                const speedBoost = dashTimer > 0 ? 1.55 : 1;
+
+                runTick += dashTimer > 0 ? 1.6 : 1;
+                runProgress = Math.min(100, Math.floor((runTick / GOAL_TICKS) * 100));
+                runProgressText.textContent = `${runProgress}%`;
+                if(runProgress > runBest){ runBest = runProgress; runBestText.textContent = `${runBest}%`; }
+
+                if(Math.random() < 0.026 * speedBoost && clouds.length < 5){
+                    clouds.push({ x: w + 30, y: 42 + Math.random() * (h - 84), vy: (Math.random() - 0.5) * 1.2, spd: 3.4 + Math.random() * 1.8 });
+                }
+                if(Math.random() < 0.022){
+                    lanterns.push({ x: w + 25, y: 42 + Math.random() * (h - 84), phase: Math.random() * 6.28, spd: 2.8 + Math.random() * 1.2 });
+                }
+
+                const coupleX = 92;
+                for(let i = clouds.length - 1; i >= 0; i--){
+                    const cl = clouds[i];
+                    cl.x -= cl.spd * speedBoost;
+                    cl.y += cl.vy;
+                    if(cl.y < 32 || cl.y > h - 32) cl.vy *= -1;
+                    if(dashTimer <= 0 && Math.hypot(cl.x - coupleX, cl.y - coupleY) < 32){
+                        runHearts--;
+                        runHeartsText.textContent = `💖 ${Math.max(0, runHearts)}`;
+                        clouds.splice(i, 1);
+                        if(runHearts <= 0){
+                            runActive = false;
+                            runOverlayIcon.textContent = '⛈️💔';
+                            runOverlayTitle.textContent = 'Storm Knocked You Off!';
+                            runOverlayText.textContent = 'Tip: Double-tap or press Space to golden-dash through clouds.';
+                            runOverlay.classList.remove('hidden');
+                        }
+                        continue;
+                    }
+                    if(cl.x < -40) clouds.splice(i, 1);
+                }
+
+                for(let i = lanterns.length - 1; i >= 0; i--){
+                    const ln = lanterns[i];
+                    ln.x -= ln.spd * speedBoost;
+                    ln.y += Math.sin(runTick * 0.06 + ln.phase) * 0.7;
+                    if(Math.hypot(ln.x - coupleX, ln.y - coupleY) < 34){
+                        runTick = Math.min(GOAL_TICKS, runTick + 45);
+                        lanterns.splice(i, 1);
+                        continue;
+                    }
+                    if(ln.x < -40) lanterns.splice(i, 1);
+                }
+
+                if(runProgress >= 100){
+                    runActive = false;
+                    runOverlayIcon.textContent = '🎆🏮';
+                    runOverlayTitle.textContent = '2027 Relay Complete!';
+                    runOverlayText.textContent = 'You glided into 2027 together!';
+                    runOverlay.classList.remove('hidden');
+                    launchGrandCelebration();
+                    spawnFlowerShower(34);
+                }
+            }
+
+            rCtx.textAlign = 'center';
+            rCtx.textBaseline = 'middle';
+            lanterns.forEach(ln=>{
+                rCtx.font = '26px serif';
+                rCtx.fillText('🏮', ln.x, ln.y);
+            });
+            clouds.forEach(cl=>{
+                rCtx.font = '30px serif';
+                rCtx.fillText('⛈️', cl.x, cl.y);
+            });
+
+            if(dashTimer > 0){
+                rCtx.strokeStyle = 'rgba(255, 215, 0, 0.85)';
+                rCtx.lineWidth = 2.5;
+                rCtx.beginPath();
+                rCtx.arc(92, coupleY, 28, 0, Math.PI * 2);
+                rCtx.stroke();
+            }
+            rCtx.font = '34px serif';
+            rCtx.fillText('💑', 92, coupleY);
+
+            requestAnimationFrame(loopRun);
+        })();
+
+        // 1. Spin Wheel
+        let wAngle=0;
+        const perks=[['🍦','Ice Cream Date'],['🎬','Movie Date'],['🌅','Evening Sunset'],['🏍️','Bike Ride']];
+        spinWheelBtn.onclick=()=>{
+            const idx=Math.floor(Math.random()*4); wAngle+=1080+idx*90;
+            coupleWheel.style.transform=`rotate(${wAngle}deg)`;
+            setTimeout(()=>{ wheelIcon.textContent=perks[idx][0]; wheelLabel.textContent=perks[idx][1]; spinOutcomeBadge.textContent=`Won: ${perks[idx][1]}!`; launchGrandCelebration(); spawnFlowerShower(24); },2000);
+        };
+
+        // 2. Memory Match
+        const emojis=['💑','🥂','🎆','💌','🌙','🍫'];
+        let deck=[], flipped=[], matched=new Set(), moves=0;
+        function initMatch(){
+            deck=[...emojis,...emojis].map((e,i)=>({id:i,e})).sort(()=>Math.random()-0.5);
+            flipped=[]; matched=new Set(); moves=0; matchMoves.textContent=0; matchPairs.textContent='0/6'; drawMatch();
+        }
+        function drawMatch(){
+            memoryMatchGrid.innerHTML='';
+            deck.forEach(c=>{
+                const open=flipped.includes(c.id)||matched.has(c.id);
+                const b=document.createElement('button'); b.type='button'; b.className=`match-tile ${open?'revealed':''}`; b.textContent=open?c.e:'✨';
+                b.onclick=()=>{ if(open||flipped.length===2)return; flipped.push(c.id); drawMatch(); if(flipped.length===2){ moves++; matchMoves.textContent=moves; const [a,b2]=flipped.map(id=>deck.find(x=>x.id===id)); if(a.e===b2.e){ matched.add(a.id); matched.add(b2.id); matchPairs.textContent=`${matched.size/2}/6`; flipped=[]; drawMatch(); if(matched.size===deck.length){ launchGrandCelebration(); spawnFlowerShower(32); } } else setTimeout(()=>{flipped=[];drawMatch();},600); } };
+                memoryMatchGrid.appendChild(b);
+            });
+        }
+        resetMatchBtn.onclick=initMatch; initMatch();
+
+        // Happy Check-In
+        happyYesBtn.onclick=happyMoreBtn.onclick=()=>{ happyReplyBox.classList.remove('hidden'); launchGrandCelebration(); };
+
+        // 3. Maze
+        const maze=[[0,0,1,0,0,0,0],[1,0,1,0,1,1,0],[0,0,0,0,1,0,0],[0,1,1,2,1,0,1],[0,0,0,0,0,0,0],[1,1,0,1,1,1,0],[0,0,0,0,0,0,0]];
+        let pos={r:0,c:0};
+        function drawMaze(){
+            loveMazeGrid.innerHTML='';
+            for(let r=0;r<7;r++)for(let c=0;c<7;c++){
+                const d=document.createElement('div'); d.className=`maze-cell ${maze[r][c]===1?'maze-wall':'maze-path'}`;
+                if(pos.r===r&&pos.c===c)d.textContent='🖤'; else if(maze[r][c]===2)d.textContent='💙';
+                loveMazeGrid.appendChild(d);
+            }
+        }
+        document.querySelectorAll('.maze-btn').forEach(b=>b.onclick=()=>{
+            const map={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+            const [dr,dc]=map[b.dataset.mazeDir]; const nr=pos.r+dr,nc=pos.c+dc;
+            if(maze[nr]?.[nc]!==undefined && maze[nr][nc]!==1){ pos={r:nr,c:nc}; drawMaze(); if(maze[nr][nc]===2){ mazeStatus.textContent='You met at 💙!'; launchGrandCelebration(); spawnFlowerShower(30); } }
+        });
+        resetMazeBtn.onclick=()=>{ pos={r:0,c:0}; mazeStatus.textContent='Guide 🖤 to 💙!'; drawMaze(); };
+        drawMaze();
+
+        // 4. Firework Pop
+        const popCanvas=document.getElementById('fireworkPopCanvas'), pCtx=popCanvas.getContext('2d');
+        let popActive=false, popPts=0, popSecs=20, popLanterns=[], popTimer=null;
+        function resizePop(){ popCanvas.width=popCanvas.parentElement.clientWidth-48||500; popCanvas.height=240; }
+        resizePop();
+        startPopBtn.onclick=()=>{
+            resizePop(); popActive=true; popPts=0; popSecs=20; popLanterns=[]; popScore.textContent=0; popTime.textContent='20s';
+            clearInterval(popTimer); popTimer=setInterval(()=>{ popSecs--; popTime.textContent=`${Math.max(0,popSecs)}s`; if(popSecs<=0){ clearInterval(popTimer); popActive=false; if(popPts>0){ launchGrandCelebration(); spawnFlowerShower(28); } } },1000);
+        };
+        popCanvas.onpointerdown=(e)=>{
+            if(!popActive)return;
+            const r=popCanvas.getBoundingClientRect(), x=(e.clientX-r.left)*(popCanvas.width/r.width), y=(e.clientY-r.top)*(popCanvas.height/r.height);
+            popLanterns=popLanterns.filter(l=>{ if(Math.hypot(l.x-x,l.y-y)<30){ popPts++; popScore.textContent=popPts; return false; } return true; });
+        };
+        (function loopPop(){
+            pCtx.clearRect(0,0,popCanvas.width,popCanvas.height);
+            if(popActive && Math.random()<0.08) popLanterns.push({x:30+Math.random()*(popCanvas.width-60),y:popCanvas.height+10,vy:1.6+Math.random()*1.5,e:Math.random()>0.5?'🏮':'💖'});
+            popLanterns.forEach(l=>{ if(popActive)l.y-=l.vy; pCtx.font='28px serif'; pCtx.textAlign='center'; pCtx.fillText(l.e,l.x,l.y); });
+            popLanterns=popLanterns.filter(l=>l.y>-25);
+            requestAnimationFrame(loopPop);
+        })();
+
+        // 5. This or That
+        const totData=[[['🏖️','Beach Sunset'],['🏍️','Beach Ride']],[['☕','Coffee'],['🧋','Boba']],[['🎬','Movie'],['🏺',' Clay Art']],[['🍱','Lunch'],['🍽️','Dinner']],[['🍫','	 Chocolate Date'],['🍦',' Ice Cream Date']]];
+        let totI=0, totRes=[];
+        function drawTot(){
+            if(totI>=5){ totPlayArea.classList.add('hidden'); totSummaryArea.classList.remove('hidden'); totSummaryList.innerHTML=totRes.map((x,i)=>`<div>Round ${i+1}: <strong>${x}</strong></div>`).join(''); launchGrandCelebration(); spawnFlowerShower(26); return; }
+            totCounter.textContent=`Round ${totI+1} of 5`;
+            [totIconA.textContent,totLabelA.textContent]=totData[totI][0]; [totIconB.textContent,totLabelB.textContent]=totData[totI][1];
+        }
+        totOptionA.onclick=()=>{ totRes.push(totLabelA.textContent); totI++; drawTot(); };
+        totOptionB.onclick=()=>{ totRes.push(totLabelB.textContent); totI++; drawTot(); };
+        totRestartBtn.onclick=()=>{ totI=0; totRes=[]; totSummaryArea.classList.add('hidden'); totPlayArea.classList.remove('hidden'); drawTot(); };
+        drawTot();
+
+        // 6. Word Scramble
+        const words=['FOREVER','SOULMATE','LOVEYOU','SMILE',]; let wI=0;
+        function drawScramble(){
+            if(wI>=4){ scrambledWordBox.textContent='💖 2027 💖'; scrambleFeedback.textContent='All words solved!'; launchGrandCelebration(); spawnFlowerShower(30); return; }
+            const w=words[wI]; scrambledWordBox.textContent=w.split('').sort(()=>Math.random()-0.5).join('');
+            scrambleProgress.textContent=`Word ${wI+1} of 4`; scrambleInput.value='';
+        }
+        scrambleCheckBtn.onclick=()=>{
+            if(scrambleInput.value.trim().toUpperCase()===words[wI]){ wI++; scrambleFeedback.textContent='Correct! 💖'; spawnFlowerShower(12); setTimeout(drawScramble,500); }
+            else scrambleFeedback.textContent='Try again! 😉';
+        };
+        drawScramble();
+
+        // 7. Hug Rush
+        let hugOn=false, hugs=0, hugSec=10, hugInt=null;
+        startHugRushBtn.onclick=()=>{
+            clearInterval(hugInt); hugOn=true; hugs=0; hugSec=10; hugCount.textContent=0; hugBarFill.style.width='0%';
+            hugInt=setInterval(()=>{ hugSec--; hugTimer.textContent=`${Math.max(0,hugSec)}s`; if(hugSec<=0){ clearInterval(hugInt); hugOn=false; hugStatus.textContent=`${hugs} hugs sent! 💖`; if(hugs>0){ launchGrandCelebration(); spawnFlowerShower(28); } } },1000);
+        };
+        tapHugBtn.onclick=()=>{ if(!hugOn)return; hugs++; hugCount.textContent=hugs; hugBarFill.style.width=`${Math.min(100,hugs*2.5)}%`; };
+
+        // 8. Constellation
+        const cCan=document.getElementById('constellationCanvas'), cCtx=cCan.getContext('2d');
+        const pts=[[210,70],[135,38],[92,106],[210,188],[328,106],[285,38]]; let order=[];
+        function drawConst(){
+            cCtx.clearRect(0,0,420,220);
+            if(order.length>1){ cCtx.strokeStyle='#ffd700'; cCtx.lineWidth=3; cCtx.beginPath(); order.forEach((idx,i)=>i?cCtx.lineTo(...pts[idx]):cCtx.moveTo(...pts[idx])); if(order.length===6)cCtx.closePath(); cCtx.stroke(); }
+            pts.forEach(([x,y],i)=>{ cCtx.fillStyle=order.includes(i)?'#ffd700':'#f7b2ad'; cCtx.beginPath(); cCtx.arc(x,y,12,0,Math.PI*2); cCtx.fill(); cCtx.fillStyle='#120e29'; cCtx.font='bold 12px sans-serif'; cCtx.textAlign='center'; cCtx.textBaseline='middle'; cCtx.fillText(i+1,x,y); });
+        }
+        cCan.onpointerdown=(e)=>{
+            const r=cCan.getBoundingClientRect(), x=(e.clientX-r.left)*(420/r.width), y=(e.clientY-r.top)*(220/r.height);
+            const hit=pts.findIndex(([px,py])=>Math.hypot(px-x,py-y)<22);
+            if(hit===order.length){ order.push(hit); drawConst(); if(order.length===6){ constellationStatus.textContent='Heart Complete! ✨'; launchGrandCelebration(); spawnFlowerShower(34); } }
+        };
+        resetConstellationBtn.onclick=()=>{ order=[]; constellationStatus.textContent='Tap stars 1 → 6!'; drawConst(); };
+        drawConst();
+
+        // 9. Emoji Memory
+        const emData=[['☕🌧️💑',['Rainy Cafe','Beach','Gym'],0],['🚗🌌🎶',['Grocery','Midnight Drive','Library'],1],['🍿🛋️🧸',['Movie & Cuddles','Road Trip','Picnic'],0],['🥂🎆2️⃣7️⃣',['New Year 2027','Cake','Coffee'],0]];
+        let emI=0;
+        function drawEmoji(){
+            if(emI>=4){ emojiMemClue.textContent='🏆💖'; emojiMemChoices.innerHTML=''; launchGrandCelebration(); spawnFlowerShower(30); return; }
+            const [cl,ch,ans]=emData[emI]; emojiMemClue.textContent=cl; emojiMemProgress.textContent=`Round ${emI+1} of 4`; emojiMemChoices.innerHTML='';
+            ch.forEach((lbl,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='quiz-option px-3 py-2.5 rounded-2xl text-xs cursor-pointer'; b.textContent=lbl; b.onclick=()=>{ if(i===ans){ emI++; emojiMemFeedback.textContent='Yes! 💖'; spawnFlowerShower(12); setTimeout(drawEmoji,450); } else emojiMemFeedback.textContent='Try again!'; }; emojiMemChoices.appendChild(b); });
+        }
+        drawEmoji();
+
+        // Scratch Cards
+        const sCanvases=[...document.querySelectorAll('.scratch-canvas')];
+        function initScratch(){
+            sCanvases.forEach(c=>{
+                c.width=c.parentElement.clientWidth||260; c.height=165; c.classList.remove('revealed');
+                const ctx=c.getContext('2d'); ctx.globalCompositeOperation='source-over';
+                const g=ctx.createLinearGradient(0,0,c.width,c.height); g.addColorStop(0,'#f7b2ad'); g.addColorStop(1,'#ffd700');
+                ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height); ctx.fillStyle='#120e29'; ctx.font='600 13px Poppins,sans-serif'; ctx.textAlign='center'; ctx.fillText('✨ SCRATCH HERE ✨',c.width/2,c.height/2);
+                let down=false;
+                const sc=(e)=>{ const r=c.getBoundingClientRect(); ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc((e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height),22,0,Math.PI*2); ctx.fill(); };
+                c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);sc(e);}; c.onpointermove=e=>{if(down)sc(e);}; c.onpointerup=()=>down=false;
+            });
+        }
+        initScratch();
+        revealAllScratchBtn.onclick=()=>sCanvases.forEach(c=>c.classList.add('revealed'));
+        resetScratchBtn.onclick=initScratch;
+
+        // Wish Jar
+        const WISH_KEY='ny2027_wishes_out';
+        const PRIVATE_WHATSAPP_PHONE='94713533734';
+        let lastWishAlertText = '';
+
+        function normalizeSriLankaPhone(raw) {
+            const digits = (raw || PRIVATE_WHATSAPP_PHONE).replace(/\D/g, '');
+            if (!digits) return PRIVATE_WHATSAPP_PHONE;
+            if (digits.startsWith('94')) return digits;
+            if (digits.startsWith('0')) return '94' + digits.slice(1);
+            return '94' + digits;
+        }
+
+        function buildAllWishesMessage(list) {
+            const cleanList = (Array.isArray(list) ? list : []).map((w, i) => {
+                const text = typeof w === 'string' ? w : w.text;
+                return `${i + 1}. ${text}`;
+            });
+            if (!cleanList.length) {
+                return '✨ 2027 Wish Jar is currently empty.';
+            }
+            return `✨ All 2027 Wish Jar Messages (${cleanList.length}):\n\n${cleanList.join('\n')}`;
+        }
+
+        function refreshWhatsappAllLink() {
+            const list = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+            const phone = normalizeSriLankaPhone(PRIVATE_WHATSAPP_PHONE);
+            const message = buildAllWishesMessage(list);
+            lastWishAlertText = message;
+            sendWhatsappWishBtn.href = list.length
+                ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+                : `https://wa.me/${phone}`;
+        }
+
+        copyWishMsgBtn.onclick = () => {
+            const list = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+            const textToCopy = buildAllWishesMessage(list);
+            const helper = document.createElement('textarea');
+            helper.value = textToCopy;
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            helper.remove();
+            receivedWishBanner.textContent = '📋 All jar wishes copied! Paste them into WhatsApp.';
+            receivedWishBanner.classList.remove('hidden');
+        };
+
+        function renderWishes(){
+            const list=JSON.parse(localStorage.getItem(WISH_KEY)||'[]');
+            jarCountBadge.textContent=list.length;
+            savedWishesList.innerHTML=list.slice().reverse().map(w=>{
+                const text = typeof w === 'string' ? w : w.text;
+                return `<div class="p-2 rounded-xl bg-white/5 border border-[#ffd700]/20">⭐ ${text}</div>`;
+            }).join('');
+            refreshWhatsappAllLink();
+        }
+        dropWishBtn.onclick=()=>{
+            const t=wishInput.value.trim();
+            if(!t)return;
+            const list=JSON.parse(localStorage.getItem(WISH_KEY)||'[]');
+            list.push({ text: t, fromPartner: false });
+            localStorage.setItem(WISH_KEY,JSON.stringify(list));
+            wishInput.value='';
+            receivedWishBanner.textContent = `✨ Wish added to jar (${list.length} total). Tap "Send on WhatsApp" to send all!`;
+            receivedWishBanner.classList.remove('hidden');
+            renderWishes();
+        };
+        clearWishesBtn.onclick=()=>{
+            localStorage.removeItem(WISH_KEY);
+            lastWishAlertText = '';
+            receivedWishBanner.classList.add('hidden');
+            renderWishes();
+        };
+        renderWishes();
+
+        // Scanner
+        let scanInt=null, scanVal=0;
+        scannerPad.onpointerdown=(e)=>{ e.preventDefault(); clearInterval(scanInt); scanInt=setInterval(()=>{ scanVal=Math.min(100,scanVal+3); scannerProgress.style.width=`${scanVal}%`; if(scanVal>=100){ clearInterval(scanInt); scannerStatus.textContent='Complete!'; scannerResult.classList.remove('hidden'); launchGrandCelebration(); } },45); };
+        scannerPad.onpointerup=scannerPad.onpointerleave=()=>{ clearInterval(scanInt); if(scanVal<100){ scanVal=0; scannerProgress.style.width='0%'; } };
+    </script>
+</body>
+</html>
