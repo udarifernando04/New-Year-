@@ -1057,9 +1057,9 @@ let loveI = 0;
 
 function drawLoveQuiz() {
     if (loveI >= loveData.length) {
-        loveClue.textContent = '💖 You Know Me Best! 💖';
+        loveClue.textContent = '💙 You Know Me Best! 💙';
         loveChoices.innerHTML = '';
-        loveFeedback.textContent = 'You are my favorite person forever! 🥹❤️';
+        loveFeedback.textContent = 'You are my favorite person forever! 🥹🖤';
         launchGrandCelebration();
         spawnFlowerShower(30);
         return;
@@ -1080,7 +1080,7 @@ function drawLoveQuiz() {
 
         btn.onclick = () => {
             if (i === answer) {
-                loveFeedback.textContent = 'Correct! You know me so well ❤️';
+                loveFeedback.textContent = 'Correct! You know me so well 💙';
                 loveI++;
                 spawnFlowerShower(12);
                 setTimeout(drawLoveQuiz, 450);
