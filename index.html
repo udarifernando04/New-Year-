@@ -1040,9 +1040,9 @@ LOVE YOU SOO MUCH මගේ මැණික! ❤️
         const emData=[['☕🌧️💑',['Rainy Cafe','Beach','Gym'],0],['🚗🌌🎶',['Grocery','Midnight Drive','Library'],1],['🍿🛋️🧸',['Movie & Cuddles','Road Trip','Picnic'],0],['🥂🎆2️⃣7️⃣',['New Year 2027','Cake','Coffee'],0]];
         let emI=0;
         function drawEmoji(){
-            if(emI>=4){ emojiMemClue.textContent='🏆💖'; emojiMemChoices.innerHTML=''; launchGrandCelebration(); spawnFlowerShower(30); return; }
+            if(emI>=4){ emojiMemClue.textContent='🏆🖤'; emojiMemChoices.innerHTML=''; launchGrandCelebration(); spawnFlowerShower(30); return; }
             const [cl,ch,ans]=emData[emI]; emojiMemClue.textContent=cl; emojiMemProgress.textContent=`Round ${emI+1} of 4`; emojiMemChoices.innerHTML='';
-            ch.forEach((lbl,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='quiz-option px-3 py-2.5 rounded-2xl text-xs cursor-pointer'; b.textContent=lbl; b.onclick=()=>{ if(i===ans){ emI++; emojiMemFeedback.textContent='Yes! 💖'; spawnFlowerShower(12); setTimeout(drawEmoji,450); } else emojiMemFeedback.textContent='Try again!'; }; emojiMemChoices.appendChild(b); });
+            ch.forEach((lbl,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='quiz-option px-3 py-2.5 rounded-2xl text-xs cursor-pointer'; b.textContent=lbl; b.onclick=()=>{ if(i===ans){ emI++; emojiMemFeedback.textContent='Yes! 🖤'; spawnFlowerShower(12); setTimeout(drawEmoji,450); } else emojiMemFeedback.textContent='Try again!'; }; emojiMemChoices.appendChild(b); });
         }
         drawEmoji();
 
